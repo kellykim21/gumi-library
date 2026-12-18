@@ -1,0 +1,25 @@
+{
+  "name": "민똥이의 오늘하루👧",
+  "short_name": "민똥이",
+  "lang": "ko",
+  "start_url": "/gumi-library/minddong/",
+  "scope": "/gumi-library/minddong/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfaf2",
+  "theme_color": "#ffd447",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
