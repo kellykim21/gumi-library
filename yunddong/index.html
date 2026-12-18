@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>윤똥이의 오늘하루🐥</title>
+<style>
+  :root {
+    --bg: #fdfaf2;
+    --bg-dot: #f2ead8;
+    --card: #ffffff;
+    --ink: #222936;
+    --muted: #687385;
+    --line: #e7decb;
+    --mint: #16a37f;
+    --mint-soft: #e6f7f1;
+    --sky: #2b8be6;
+    --sky-soft: #e8f3ff;
+    --lemon: #f59e0b;
+    --lemon-soft: #fff7dc;
+    --lavender: #7c5dfa;
+    --shadow: 0 6px 18px rgba(34, 41, 54, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh; overflow-x: hidden;
+  }
+  body {
+    background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .font-title { font-family: 'Jua', 'Pretendard', sans-serif; font-weight: 400; }
+  .font-clock { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+  /* Top Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--line);
+    padding: 8px 16px;
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand-badge {
+    width: 36px; height: 36px; border-radius: 12px;
+    background: linear-gradient(135deg, #ffe066, #ffb347);
+    display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+  }
+  .brand-title { font-size: 20px; color: var(--ink); white-space: nowrap; }
+
+  .page-tabs {
+    display: flex; align-items: center; gap: 6px;
+    background: #f5f1e6; padding: 4px; border-radius: 999px;
+  }
+  .page-tab {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 15px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .page-tab.active {
+    background: #ffd447; color: var(--ink);
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    padding: 6px 10px; border-radius: 11px; font-size: 12px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+    min-height: 36px;
+  }
+  .pill-btn.on { background: var(--mint-soft); border-color: #8ee0c4; color: #0b6b51; }
+  .pill-btn.warn { background: var(--lemon-soft); border-color: #f6ce6e; color: #8c5600; }
+
+  /* Swipe Viewport */
+  .pager-wrap { max-width: 1240px; margin: 0 auto; padding: 12px 14px 0; }
+  .pager-viewport { overflow: hidden; width: 100%; border-radius: 22px; }
+  .pager-track {
+    display: flex; width: 300%;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    align-items: flex-start;
+  }
+  .page-slide {
+    width: 33.3333%; flex-shrink: 0; padding: 2px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .card {
+    background: var(--card); border: 2px solid var(--line);
+    border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+
+  /* 1/3 Hero: Cute Decorated Clock Card */
+  .hero-center-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(155deg, #fffdf4 0%, #fff4d6 45%, #eefaf4 100%);
+    border: 3px solid #f7d87c;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 18px 18px 16px;
+  }
+  .cute-deco-top {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .cute-greet-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ffffff; border: 2px solid #ffd447;
+    border-radius: 999px; padding: 5px 14px;
+    font-size: 14px; font-weight: 800; color: #8c5600;
+    box-shadow: 0 3px 8px rgba(245, 158, 11, 0.14);
+  }
+  .cute-float {
+    display: inline-block; font-size: 20px;
+    animation: floatBob 2.6s ease-in-out infinite;
+  }
+  .cute-float.d2 { animation-delay: 0.6s; }
+  .cute-float.d3 { animation-delay: 1.2s; }
+  @keyframes floatBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+  .cute-clock-frame {
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2.5px dashed #f5b942;
+    border-radius: 24px;
+    padding: 14px 24px;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
+  }
+  .mini-analog-clock {
+    width: 78px; height: 78px; flex-shrink: 0;
+  }
+  .date-clock-center {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px;
+  }
+  .cute-date-txt {
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 800; color: #5b4636; line-height: 1.2;
+  }
+  .same-size-dc {
+    font-size: clamp(30px, 4.4vw, 46px);
+    font-weight: 800; color: var(--ink); line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .weather-outfit-box {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; text-align: center; line-height: 1.5;
+    background: #fff9e6; border: 1.5px solid #f7dc88;
+    border-radius: 16px; padding: 10px 18px;
+    font-size: 14.5px; font-weight: 700; color: #7c4d00;
+  }
+  .weather-attr { font-size: 10.5px; color: var(--muted); }
+  .weather-attr a { color: var(--muted); }
+
+  /* Affirmation + Record Row */
+  .affirm-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(90deg, #fff5f8, #fff9ea);
+    border: 2px solid #ffd5e5; border-radius: 18px;
+    padding: 10px 14px;
+  }
+  .affirm-left {
+    display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; cursor: pointer;
+  }
+  .affirm-text { font-size: 17px; color: var(--ink); }
+  .rec-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .rec-btn {
+    border: none; border-radius: 999px; padding: 8px 13px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #ef4444; color: #fff; min-height: 38px;
+  }
+  .rec-btn.recording { background: #1e293b; animation: pulse 1s infinite; }
+  .rec-btn.play { background: var(--sky); }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* One-Line 7 Morning Buttons */
+  .one-line-scroll { overflow-x: auto; min-width: 0; padding-bottom: 4px; }
+  .morning-7-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(98px, 1fr));
+    gap: 8px;
+  }
+  .routine-btn {
+    position: relative;
+    background: #ffffff; border: 2px solid var(--line);
+    border-radius: 16px; padding: 10px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; cursor: pointer; text-align: center;
+    transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    user-select: none; min-height: 112px;
+  }
+  .routine-btn:active { transform: scale(0.96); }
+  .routine-btn.done { background: var(--mint-soft); border-color: var(--mint); }
+  .routine-btn.is-alarm { background: #fff4ec; border-color: #f9b583; }
+  .routine-btn.is-alarm .r-sub { background: #ffe3ce; color: #b44700; }
+  .routine-btn.is-alarm.done { background: #ffedd5; border-color: #ea580c; }
+  .routine-btn.is-alarm.done .r-sub { background: #fff; color: #c2410c; }
+  .routine-btn .r-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 24px;
+  }
+  .routine-btn .r-name { font-size: 14.5px; color: var(--ink); line-height: 1.2; }
+  .routine-btn .r-sub {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: #f5f3ec; padding: 2px 8px; border-radius: 999px;
+  }
+  .routine-btn.done .r-sub { background: #fff; color: var(--mint); }
+  .routine-btn .r-stamp {
+    position: absolute; top: 6px; right: 6px; font-size: 15px; opacity: 0; transition: opacity 0.15s;
+  }
+  .routine-btn.done .r-stamp { opacity: 1; }
+
+  /* Bottom Small Weight Menu */
+  .bottom-weight-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 8px 14px;
+    background: #ffffff; border: 1.5px solid var(--line);
+    border-radius: 14px; cursor: pointer; font-size: 13px; min-height: 44px;
+  }
+  .bottom-weight-bar:hover { background: #fffdf7; }
+
+  /* Page 2: Study 4 Buttons (2x2 Grid, Open Large Popup on Click) */
+  .study-3-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+  }
+  @media (max-width: 540px) { .study-3-row { grid-template-columns: 1fr; } }
+  .study-big-btn {
+    border: 2px solid var(--line); border-radius: 22px; padding: 24px 16px;
+    background: #fff; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: var(--shadow);
+  }
+  .study-big-btn:hover { transform: translateY(-3px); }
+  .study-big-btn.hanja { background: linear-gradient(145deg, #fffdf4, #fff4d1); border-color: #f6d57a; }
+  .study-big-btn.eng { background: linear-gradient(145deg, #faf7ff, #efe8ff); border-color: #d2c0ff; }
+  .study-big-btn.vocab { background: linear-gradient(145deg, #f3fff9, #dff9ed); border-color: #9ae6c4; }
+  .study-big-btn.news { background: linear-gradient(145deg, #f5faff, #e4f1ff); border-color: #b4d7ff; }
+
+  /* Page 3: Afternoon 2 Rows + Reading Log */
+  .afternoon-row-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  @media (max-width: 520px) { .afternoon-row-3 { grid-template-columns: 1fr; } }
+
+  .reading-box {
+    background: #fffdf6; border: 2px solid #f7dc88; border-radius: 18px;
+    padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .reading-inputs { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 720px) {
+    .reading-inputs { grid-template-columns: 1fr 1.6fr auto; align-items: center; }
+  }
+  .txt-input {
+    border: 1.5px solid var(--line); border-radius: 12px; padding: 9px 12px;
+    font-size: 14px; font-family: inherit; background: #fff; width: 100%;
+  }
+
+  /* Quiz & Modals (Larger Popup & Bigger Text for Grade 1 Prep) */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px); z-index: 100;
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    width: 100%; max-width: 680px; background: #fff;
+    border-radius: 24px; padding: 20px 22px; border: 3px solid #ffd447;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    max-height: 92vh; overflow-y: auto;
+  }
+  /* Study Modal: Extra Wide & Extra Large Fonts */
+  #studyModal .modal-card {
+    max-width: 940px;
+    width: 96vw;
+    padding: 26px 28px;
+    border-width: 4px;
+  }
+  @media (max-width: 600px) {
+    #studyModal .modal-card { padding: 18px 16px; width: 98vw; }
+  }
+
+  .hanja-hero {
+    display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+    background: var(--lemon-soft); border: 2.5px solid #f5d378;
+    border-radius: 20px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .hanja-char {
+    width: 136px; height: 136px; background: #fff; border: 3px solid #eab308;
+    border-radius: 22px; display: grid; place-items: center;
+    font-size: 92px; font-weight: 800; line-height: 1; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.18);
+  }
+  @media (max-width: 600px) {
+    .hanja-char { width: 112px; height: 112px; font-size: 74px; }
+  }
+  .hanja-meta-title { font-size: 28px; line-height: 1.25; }
+  .hanja-meta-sub { font-size: 16px; color: var(--muted); font-weight: 700; }
+  .hanja-meta-line { font-size: 18px; margin: 6px 0; color: var(--ink); }
+  .hanja-meta-story { font-size: 16.5px; color: #4b5563; line-height: 1.5; }
+
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .quiz-box {
+    background: #faf9f5; border: 2px solid var(--line);
+    border-radius: 18px; padding: 16px 18px; text-align: left;
+  }
+  .quiz-q { font-size: 20px; font-weight: 800; margin-bottom: 12px; line-height: 1.4; }
+  @media (max-width: 600px) { .quiz-q { font-size: 18px; } }
+  .quiz-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  @media (max-width: 680px) { .quiz-opts { grid-template-columns: repeat(2, 1fr); } }
+  .opt-btn {
+    border: 2px solid var(--line); background: #fff; color: var(--ink);
+    padding: 14px 10px; border-radius: 14px; font-size: 18px; font-weight: 800;
+    cursor: pointer; min-height: 56px; line-height: 1.3;
+    transition: transform 0.1s ease;
+  }
+  .opt-btn:active { transform: scale(0.97); }
+  .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .opt-btn.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+  .quiz-fb { margin-top: 10px; font-size: 17px; font-weight: 800; line-height: 1.4; }
+
+  .eng-word-card {
+    flex: 1; min-width: 170px; background: #f8f5ff; border: 2px solid #d8c8ff;
+    border-radius: 16px; padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center; text-align: left;
+  }
+  .eng-word-en { color: #5b21b6; font-size: 22px; font-weight: 800; }
+  .eng-word-ko { font-size: 15.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+  .news-paper {
+    background: #fdfcf7; border: 2px solid #cbd5e1; border-radius: 18px;
+    padding: 18px 20px; margin-bottom: 14px; text-align: left;
+  }
+  .tts-btn {
+    border: none; background: var(--lavender); color: #fff;
+    padding: 10px 16px; border-radius: 999px; font-size: 15px; font-weight: 800;
+    cursor: pointer; margin-bottom: 10px; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px;
+  }
+
+  .big-stop-btn {
+    width: 100%; border: none;
+    background: linear-gradient(135deg, #ef4444, #f97316); color: #fff;
+    padding: 15px 18px; border-radius: 15px; font-size: 18px;
+    font-family: 'Jua', sans-serif; cursor: pointer; margin-top: 12px;
+  }
+  .weight-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  .weight-table th, .weight-table td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+  .weight-table th { background: #faf7ee; color: var(--muted); }
+
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .time-input { border: 1.5px solid var(--line); border-radius: 10px; padding: 5px 8px; font-size: 14px; font-weight: 700; }
+
+  .page-dots {
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    margin-top: 10px; font-size: 12px; color: var(--muted); font-weight: 700;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #d6cfc0; cursor: pointer; transition: all 0.2s; }
+  .dot.active { width: 24px; border-radius: 999px; background: #f59e0b; }
+
+  .toast {
+    position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1e293b; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: all 0.2s; z-index: 130; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">🐥</div>
+      <div class="brand-title font-title">윤똥이의 오늘하루🐥</div>
+    </div>
+
+    <div class="page-tabs">
+      <button class="page-tab active" data-page="0">첫화면</button>
+      <button class="page-tab" data-page="1">오늘의 공부</button>
+      <button class="page-tab" data-page="2">오후 일정</button>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn on" id="btnSound">🔊 소리 ON</button>
+      <button class="pill-btn" id="btnWakeLock">📱 화면켜짐</button>
+      <button class="pill-btn warn" id="btnSettings">⚙️ 알람</button>
+    </div>
+  </div>
+</header>
+
+<main class="pager-wrap">
+  <div class="pager-viewport" id="pagerViewport">
+    <div class="pager-track" id="pagerTrack">
+
+      <!-- PAGE 1 : 첫화면 -->
+      <section class="page-slide" id="slide0">
+        <div class="card hero-center-card">
+          <div class="cute-deco-top">
+            <span class="cute-float">🌈</span>
+            <span class="cute-greet-pill font-title" id="cuteGreet">🐥 윤똥이 안녕!</span>
+            <span class="cute-float d2">☁️</span>
+            <span class="cute-float d3">⭐</span>
+          </div>
+          <div class="cute-clock-frame">
+            <svg class="mini-analog-clock" viewBox="0 0 100 100" aria-label="아날로그 시계">
+              <circle cx="50" cy="50" r="46" fill="#fffdf2" stroke="#f59e0b" stroke-width="5"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="3 4"/>
+              <circle cx="50" cy="12" r="2.5" fill="#f59e0b"/>
+              <circle cx="88" cy="50" r="2.5" fill="#f59e0b"/>
+              <circle cx="50" cy="88" r="2.5" fill="#f59e0b"/>
+              <circle cx="12" cy="50" r="2.5" fill="#f59e0b"/>
+              <line id="handHour" x1="50" y1="50" x2="50" y2="27" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+              <line id="handMin" x1="50" y1="50" x2="50" y2="18" stroke="#16a37f" stroke-width="3.5" stroke-linecap="round"/>
+              <line id="handSec" x1="50" y1="50" x2="50" y2="15" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="50" cy="50" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+            </svg>
+            <div class="date-clock-center">
+              <span class="cute-date-txt font-title" id="sameDate">2026년 12월 18일 (금)</span>
+              <span class="same-size-dc font-clock" id="sameClock">오전 00:00:00</span>
+            </div>
+          </div>
+          <div class="weather-outfit-box">
+            <div>☁️ 구미 옥계 2°C~5°C</div>
+            <div>오늘은 종일 흐리고 쌀쌀해요!</div>
+            <div>내복에 두꺼운 패딩 입고 목도리 꼭 챙겨 가자 🧥🧣</div>
+          </div>
+          <div class="weather-attr">
+            <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank">&#xF8FF; Weather</a> ·
+            <a href="https://www.airkorea.or.kr/" target="_blank">AirKorea · 한국환경공단 (미세먼지 보통)</a>
+          </div>
+        </div>
+
+        <div class="affirm-row">
+          <div class="affirm-left" id="affirmBox" title="누르면 문구가 바뀌어요">
+            <span style="font-size:22px;">💛</span>
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#db2777;">오늘의 응원 한마디 (눌러서 바꾸기)</div>
+              <div class="affirm-text font-title" id="affirmText">"윤똥이는 오늘도 스스로 잘 해낼 수 있어요!"</div>
+            </div>
+          </div>
+          <div class="rec-controls">
+            <button class="rec-btn" id="btnRec">🎤 읽고 녹음하기</button>
+            <button class="rec-btn play" id="btnPlayRec" style="display:none;">▶️ 내 목소리 듣기</button>
+          </div>
+        </div>
+
+        <div class="card" style="padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="font-title" style="font-size:17px;">🌅 아침 준비 한 줄 체크</span>
+          </div>
+          <div class="one-line-scroll">
+            <div class="morning-7-grid" id="morning7Grid"></div>
+          </div>
+        </div>
+
+        <div class="bottom-weight-bar" id="btnOpenWeightModal">
+          <div>
+            <b>⚖️ 몸무게</b>
+            <span style="color:var(--muted);margin-left:6px;" id="latestWeightTxt">기록 보기</span>
+          </div>
+          <span style="color:var(--sky);font-weight:800;">표 · 그래프로 보기 →</span>
+        </div>
+      </section>
+
+      <!-- PAGE 2 : 오늘의 공부 (기초한자 8급 + ORT 영어 + 어린이신문) -->
+      <section class="page-slide" id="slide1">
+        <div class="card" style="text-align:center;padding:18px;">
+          <div class="font-title" style="font-size:22px;margin-bottom:6px;">📚 오늘의 공부 (예비초1)</div>
+          <div style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">버튼을 누르면 큰 화면 팝업으로 문제가 열려요!</div>
+          <div class="study-3-row">
+            <button class="study-big-btn hanja" data-open-study="hanja">
+              <span style="font-size:48px;">大</span>
+              <span class="font-title" style="font-size:23px;">아침 한자</span>
+              <span style="font-size:13.5px;color:var(--muted);font-weight:700;" id="badgeHanja">기초한자 8급 · 3문제</span>
+            </button>
+            <button class="study-big-btn eng" data-open-study="eng">
+              <span style="font-size:48px;">🎬</span>
+              <span class="font-title" style="font-size:23px;">아침 영어</span>
+              <span style="font-size:13.5px;color:var(--muted);font-weight:700;" id="badgeEng">ORT 동영상 6문제</span>
+            </button>
+            <button class="study-big-btn vocab" data-open-study="vocab">
+              <span style="font-size:48px;">🍎</span>
+              <span class="font-title" style="font-size:23px;">아침 영어단어</span>
+              <span style="font-size:13.5px;color:var(--muted);font-weight:700;" id="badgeVocab">초등 기초 영단어 3문제</span>
+            </button>
+            <button class="study-big-btn news" data-open-study="news">
+              <span style="font-size:48px;">📰</span>
+              <span class="font-title" style="font-size:23px;">신문기사읽기</span>
+              <span style="font-size:13.5px;color:var(--muted);font-weight:700;" id="badgeNews">쉬운 어린이신문</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3 : 오후 일정 -->
+      <section class="page-slide" id="slide2">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <div class="font-title" style="font-size:21px;">🌇 윤똥이 오후 일정</div>
+              <div style="font-size:12.5px;color:var(--muted);font-weight:700;" id="afternoonSub">피아노 알람 17:00 · 취침 알람 21:00</div>
+            </div>
+            <button class="pill-btn warn" id="btnTestSleep">🌙 9시 취침 알람 테스트</button>
+          </div>
+
+          <div class="afternoon-row-3" id="afternoonTopGrid"></div>
+          <div class="afternoon-row-3" id="afternoonBottomGrid"></div>
+
+          <div class="reading-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="font-title" style="font-size:17px;">📖 오늘 읽은 책 기록하기</span>
+              <button class="pill-btn on" id="btnOpenReadingModal">📚 읽은 책 모아서 보기</button>
+            </div>
+            <div class="reading-inputs">
+              <input type="text" class="txt-input" id="bookTitleInp" placeholder="책 제목을 적어 주세요">
+              <input type="text" class="txt-input" id="bookMemoInp" placeholder="가장 재밌었던 부분이나 그림">
+              <button class="pill-btn warn" id="btnSaveBook" style="padding:10px 16px;font-size:13.5px;">기록 저장</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="page-dots">
+    <span class="dot active" data-page="0"></span>
+    <span class="dot" data-page="1"></span>
+    <span class="dot" data-page="2"></span>
+    <span style="margin-left:6px;">← 좌우로 밀어서 페이지 넘기기 →</span>
+  </div>
+</main>
+
+<!-- 공부 팝업 모달 (크고 글자 큰 팝업) -->
+<div class="modal-backdrop" id="studyModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;">
+      <h2 class="font-title" id="studyModalTitle" style="margin:0;font-size:28px;">📚 오늘의 공부</h2>
+      <button class="pill-btn" id="btnCloseStudyModal" style="padding:8px 14px;font-size:15px;">✕ 닫기</button>
+    </div>
+    <div id="studyModalBody"></div>
+  </div>
+</div>
+
+<!-- 읽은 책 모아보기 모달 -->
+<div class="modal-backdrop" id="readingModal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 class="font-title" style="margin:0;font-size:22px;">📚 윤똥이가 읽은 책 모음</h2>
+      <button class="pill-btn" id="btnCloseReadingModal">✕ 닫기</button>
+    </div>
+    <div id="readingListWrap" style="display:flex;flex-direction:column;gap:8px;text-align:left;"></div>
+  </div>
+</div>
+
+<!-- 알람 울림 모달 -->
+<div class="modal-backdrop" id="alarmModal">
+  <div class="modal-card" style="max-width:420px;text-align:center;">
+    <div style="font-size:52px;" id="alarmModalEmoji">⏰</div>
+    <h2 class="font-title" id="alarmModalTitle" style="font-size:26px;margin:8px 0 4px;">알람</h2>
+    <p id="alarmModalDesc" style="font-size:14.5px;color:var(--muted);margin:0;"></p>
+    <button class="big-stop-btn" id="btnStopAlarm">🔕 알람 끄기</button>
+  </div>
+</div>
+
+<!-- 몸무게 입력 모달 -->
+<div class="modal-backdrop" id="weightInputModal">
+  <div class="modal-card" style="max-width:360px;border-color:#93c5fd;text-align:center;">
+    <h2 class="font-title" style="margin:0 0 8px;font-size:22px;">⚖️ 오늘 몸무게 기록</h2>
+    <p style="font-size:13px;color:var(--muted);margin:0 0 12px;">몸무게를 적고 저장하면 표와 그래프에 기록돼요!</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+      <input type="number" step="0.1" min="10" max="90" id="weightInpField" placeholder="예: 21.5" style="width:130px;padding:10px;font-size:20px;font-weight:800;text-align:center;border:2px solid var(--sky);border-radius:12px;">
+      <span class="font-title" style="font-size:20px;">kg</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="pill-btn" id="btnCloseWeightInp" style="flex:1;justify-content:center;padding:12px;">닫기</button>
+      <button class="pill-btn on" id="btnSaveWeightInp" style="flex:1;justify-content:center;padding:12px;">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 몸무게 표 & 그래프 모달 -->
+<div class="modal-backdrop" id="weightChartModal">
+  <div class="modal-card" style="max-width:540px;text-align:left;border-color:#8ee0c4;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 class="font-title" style="margin:0;font-size:22px;">⚖️ 매일의 몸무게 표 & 그래프</h2>
+      <button class="pill-btn" id="btnCloseWeightChart">닫기</button>
+    </div>
+    <div id="weightSvgWrap" style="background:#f8fbf9;border:1.5px solid #d5eee4;border-radius:14px;padding:10px;"></div>
+    <div id="weightTableWrap"></div>
+  </div>
+</div>
+
+<!-- 알람 설정 모달 -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal-card" style="max-width:400px;text-align:left;border-color:#93c5fd;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h2 class="font-title" style="margin:0;font-size:21px;">⚙️ 알람 시간 설정</h2>
+      <button class="pill-btn" id="btnCloseSettings">닫기</button>
+    </div>
+    <div class="setting-row"><span>🌅 아침 기상</span><input type="time" class="time-input" id="cfgWake"></div>
+    <div class="setting-row"><span>🎒 학교로 출발</span><input type="time" class="time-input" id="cfgSchool"></div>
+    <div class="setting-row"><span>🎹 피아노 가기</span><input type="time" class="time-input" id="cfgPiano"></div>
+    <div class="setting-row"><span>🌙 취침 시간</span><input type="time" class="time-input" id="cfgSleep"></div>
+    <button class="big-stop-btn" id="btnSaveSettings" style="background:linear-gradient(135deg,#2563eb,#16a37f);">저장하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const AFFIRMATIONS = [
+    '"윤똥이는 오늘도 스스로 잘 해낼 수 있어요!"',
+    '"오늘도 재미있는 걸 하나 배워 볼래요!"',
+    '"천천히 차근차근, 끝까지 해내는 내가 최고예요!"',
+    '"틀려도 괜찮아요! 다시 해 보면 내 것이 돼요!"',
+    '"씩씩하고 다정한 윤똥이, 오늘도 화이팅!"'
+  ];
+
+  // 기초한자 8급 세트 (예비초1 눈높이, 큰 한자 + 쉬운 3문제)
+  const HANJA_SETS = [
+    {
+      level: '기초 8급', char: '大', reading: '큰 대', strokes: 3, words: ['대문(大門)', '대장(大將)'],
+      story: '사람이 팔과 다리를 활짝 쭉 뻗어 "크다!" 하고 서 있는 모습이에요.',
+      questions: [
+        { q: '1. [ 大 ]는 어떻게 읽고 무슨 뜻일까요?', opts: ['큰 대', '작을 소', '사람 인', '나무 목'], ans: 0, exp: '大는 팔다리를 쭉 뻗은 모양으로 "큰 대"예요!' },
+        { q: '2. 커다란 문인 대문(大門)의 맨 앞 글자는 무엇일까요?', opts: ['小', '大', '山', '水'], ans: 1, exp: '大(큰 대) + 門(문 문) = 대문이에요!' },
+        { q: '3. 大(큰 대)와 반대되는 뜻 "작다"를 나타내는 한자는?', opts: ['火(불 화)', '日(날 일)', '小(작을 소)', '月(달 월)'], ans: 2, exp: '큰 대(大)의 반대는 작을 소(小)예요!' }
+      ]
+    },
+    {
+      level: '기초 8급', char: '山', reading: '뫼 산', strokes: 3, words: ['등산(登山)', '산길'],
+      story: '높은 산봉우리 세 개가 우뚝 솟아 있는 모습을 그린 한자예요.',
+      questions: [
+        { q: '1. 봉우리가 뾰족뾰족 솟은 [ 山 ]의 뜻과 소리는?', opts: ['물 수', '뫼 산', '불 화', '흙 토'], ans: 1, exp: '山은 산을 그린 "뫼 산"이에요!' },
+        { q: '2. 산에 올라가는 "등산"에 들어가는 한자는?', opts: ['川', '木', '山', '人'], ans: 2, exp: '등산(登山)에는 산을 뜻하는 山이 들어가요.' },
+        { q: '3. 다음 중 자연을 뜻하는 한자 짝으로 바른 것은?', opts: ['山 - 산', '山 - 바다', '山 - 하늘', '山 - 구름'], ans: 0, exp: '山은 "뫼(산) 산"이에요!' }
+      ]
+    },
+    {
+      level: '기초 8급', char: '水', reading: '물 수', strokes: 4, words: ['수영(水泳)', '생수(生水)'],
+      story: '시원한 시냇물이 졸졸졸 흐르는 물줄기 모양을 본떴어요.',
+      questions: [
+        { q: '1. 시냇물이 흐르는 모양의 [ 水 ]는 무엇일까요?', opts: ['불 화', '나무 목', '물 수', '달 월'], ans: 2, exp: '水는 "물 수"라고 읽어요!' },
+        { q: '2. 물속에서 헤엄치는 "수영"의 앞 글자는?', opts: ['火', '水', '日', '大'], ans: 1, exp: '수영(水泳)의 첫 글자는 水(물 수)예요!' },
+        { q: '3. 뜨거운 불(火)과 반대되는 차가운 한자는?', opts: ['水(물 수)', '木(나무 목)', '山(뫼 산)', '人(사람 인)'], ans: 0, exp: '불(火)의 반대는 물(水)이에요!' }
+      ]
+    },
+    {
+      level: '기초 8급', char: '火', reading: '불 화', strokes: 4, words: ['화재(火災)', '불꽃'],
+      story: '모닥불이 활활 타오르며 불꽃이 튀는 모습을 그렸어요.',
+      questions: [
+        { q: '1. 활활 타오르는 [ 火 ]의 훈과 음은?', opts: ['물 수', '불 화', '날 일', '한 일'], ans: 1, exp: '火는 "불 화"예요!' },
+        { q: '2. 요일 중 "화요일"에 들어가는 한자는 무엇일까요?', opts: ['月', '水', '火', '木'], ans: 2, exp: '화요일은 火(불 화)를 써요!' },
+        { q: '3. 불이 났을 때 출동하는 소방차가 끄는 것은?', opts: ['火(불)', '山(산)', '木(나무)', '月(달)'], ans: 0, exp: '소방차는 불(火)을 꺼요!' }
+      ]
+    },
+    {
+      level: '기초 8급', char: '木', reading: '나무 목', strokes: 4, words: ['목요일(木曜日)', '나무'],
+      story: '땅에 뿌리를 내리고 위로 줄기와 가지가 뻗은 나무 모양이에요.',
+      questions: [
+        { q: '1. 줄기와 가지가 뻗은 [ 木 ]은 어떻게 읽을까요?', opts: ['나무 목', '사람 인', '큰 대', '달 월'], ans: 0, exp: '木은 "나무 목"이에요!' },
+        { q: '2. "목요일"을 한자로 쓸 때 들어가는 글자는?', opts: ['火', '水', '木', '日'], ans: 2, exp: '목요일에는 木(나무 목)이 들어가요!' },
+        { q: '3. 나무 두 그루(木+木)가 나란히 서 있으면 무슨 뜻일까요?', opts: ['수풀(林)', '바다', '불꽃', '하늘'], ans: 0, exp: '나무가 둘 모이면 수풀 림(林)이 돼요!' }
+      ]
+    },
+    {
+      level: '기초 8급', char: '日', reading: '날 일', strokes: 4, words: ['일요일(日曜日)', '생일(生日)'],
+      story: '하늘에 둥글게 떠서 빛나는 해(태양)의 모습을 그린 글자예요.',
+      questions: [
+        { q: '1. 반짝반짝 해를 그린 [ 日 ]의 뜻과 소리는?', opts: ['달 월', '날 일', '불 화', '산 산'], ans: 1, exp: '日은 해와 날을 뜻하는 "날 일"이에요!' },
+        { q: '2. 내가 태어난 기쁜 날 "생일"의 뒤 글자는?', opts: ['月', '日', '火', '木'], ans: 1, exp: '생일(生日)은 날 생 + 날 일이에요!' },
+        { q: '3. 낮에 뜨는 해는 日(날 일), 밤에 뜨는 것은?', opts: ['月(달 월)', '水(물 수)', '大(큰 대)', '小(작을 소)'], ans: 0, exp: '밤하늘에는 달 월(月)이 떠요!' }
+      ]
+    }
+  ];
+
+  // ORT Stage 1 동영상(Booky Cartoons 등) 기반 쉬운 영어 3문제 세트
+  const ENG_SETS = [
+    {
+      topic: 'ORT Stage 1 · Floppy Did This',
+      intro: '장난꾸러기 강아지 Floppy가 발자국을 남기며 뛰노는 이야기예요!',
+      videoUrl: 'https://www.youtube.com/results?search_query=Booky+Cartoons+ORT+Stage+1+Floppy+Did+This',
+      channelUrl: 'https://www.youtube.com/@BookyCartoons/playlists',
+      words: [
+        { en: 'dog', ko: '강아지', pron: '도그' },
+        { en: 'run', ko: '달리다', pron: '런' },
+        { en: 'look', ko: '보다', pron: '룩' }
+      ],
+      questions: [
+        { speak: 'dog', q: '1. 🔊 ORT의 귀여운 친구 Floppy는 어떤 동물일까요?', opts: ['dog (강아지)', 'cat (고양이)', 'bird (새)', 'fish (물고기)'], ans: 0, exp: 'Floppy is a dog! (플로피는 강아지예요!)' },
+        { speak: 'Look at Floppy!', q: '2. 🔊 "Look at Floppy!"는 무슨 뜻일까요?', opts: ['플로피를 봐!', '플로피야 자자!', '플로피야 밥 먹어!', '플로피가 아파요!'], ans: 0, exp: 'Look = 보다! "플로피를 봐!"라는 뜻이에요.' },
+        { speak: 'Floppy can run.', q: '3. 🔊 "run"은 무엇을 하는 말일까요?', opts: ['달리다', '잠자다', '울다', '앉다'], ans: 0, exp: 'run은 씩씩하게 "달리다"예요!' },
+        { speak: 'Floppy did this!', q: '4. ⭐ 🔊 [한 단계 업] 엄마가 바닥의 발자국을 보고 "Floppy did this!"라고 했어요. 무슨 뜻일까요?', opts: ['플로피가 이랬어요!', '플로피가 집에 없어요!', '플로피가 밥을 줬어요!', '플로피는 착한 아이예요!'], ans: 0, exp: 'did this = 이것을 했다! "플로피가 이랬어요!"라는 뜻이에요.' },
+        { speak: 'Floppy is muddy.', q: '5. ⭐ 🔊 [한 단계 업] 빈칸에 들어갈 말은? "Floppy is ____." (플로피가 진흙투성이예요)', opts: ['muddy', 'sleepy', 'tiny', 'cold'], ans: 0, exp: 'muddy = 진흙이 묻은! 놀다가 흙이 묻었을 때 쓰는 말이에요.' },
+        { speak: 'Bad dog, Floppy!', q: '6. ⭐ 🔊 [한 단계 업] 장난을 친 플로피에게 할 수 있는 영어 말은?', opts: ['Bad dog, Floppy!', 'Thank you, Floppy!', 'Happy birthday, Floppy!', 'Good night, Floppy!'], ans: 0, exp: '말썽을 부렸을 땐 "Bad dog, Floppy!"라고 말할 수 있어요.' }
+      ]
+    },
+    {
+      topic: 'ORT Stage 1 · At School',
+      intro: 'Kipper가 엄마와 함께 학교에 가서 재미있게 노는 이야기예요!',
+      videoUrl: 'https://www.youtube.com/results?search_query=Booky+Cartoons+ORT+Stage+1+At+School',
+      channelUrl: 'https://www.youtube.com/@BookyCartoons/playlists',
+      words: [
+        { en: 'mum', ko: '엄마', pron: '멈' },
+        { en: 'dad', ko: '아빠', pron: '대드' },
+        { en: 'school', ko: '학교', pron: '스쿨' }
+      ],
+      questions: [
+        { speak: 'mum', q: '1. 🔊 ORT 영상에서 Kipper가 부르는 "mum"은 누구일까요?', opts: ['엄마', '아빠', '강아지', '선생님'], ans: 0, exp: 'mum은 "엄마"예요! (영국식 ORT에서는 mom 대신 mum을 써요)' },
+        { speak: 'school', q: '2. 🔊 Kipper가 가방을 메고 가는 "school"은 어디일까요?', opts: ['학교', '공원', '마트', '바다'], ans: 0, exp: 'school = 학교!' },
+        { speak: 'I like school!', q: '3. 🔊 "I like school!"을 들었을 때 Kipper의 기분은?', opts: ['학교가 정말 좋아요!', '학교에 가기 싫어요!', '배가 고파요!', '졸려요!'], ans: 0, exp: 'like = 좋아하다! "나는 학교가 좋아요!"예요.' },
+        { speak: 'Time for school.', q: '4. ⭐ 🔊 [한 단계 업] 아침에 엄마가 "Time for school."이라고 했어요. 언제 하는 말일까요?', opts: ['학교 갈 시간일 때', '저녁 먹을 시간일 때', '잠잘 시간일 때', '목욕할 시간일 때'], ans: 0, exp: 'Time for ~ = ~할 시간이에요! 학교 갈 시간이라는 뜻이에요.' },
+        { speak: 'Here is Kipper.', q: '5. ⭐ 🔊 [한 단계 업] 빈칸에 알맞은 말은? "____ is Kipper." (여기 키퍼가 있어요)', opts: ['Here', 'Who', 'Why', 'No'], ans: 0, exp: 'Here is ~ = 여기 ~가 있어요!' },
+        { speak: 'Goodbye, Mum!', q: '6. ⭐ 🔊 [한 단계 업] 학교에 도착한 Kipper가 집에 가는 엄마에게 할 인사는?', opts: ['Goodbye, Mum!', 'Good morning, Mum!', 'Come here, Mum!', 'Help me, Mum!'], ans: 0, exp: '헤어질 때는 "Goodbye, Mum!"이라고 인사해요.' }
+      ]
+    },
+    {
+      topic: 'ORT Stage 1 · The Library',
+      intro: 'Biff와 Chip, Kipper 가족이 도서관에 가서 책을 고르는 이야기예요!',
+      videoUrl: 'https://www.youtube.com/results?search_query=Booky+Cartoons+ORT+Stage+1+The+Library',
+      channelUrl: 'https://www.youtube.com/@BookyCartoons/playlists',
+      words: [
+        { en: 'book', ko: '책', pron: '북' },
+        { en: 'big', ko: '큰', pron: '빅' },
+        { en: 'happy', ko: '행복한', pron: '해피' }
+      ],
+      questions: [
+        { speak: 'book', q: '1. 🔊 도서관에서 Biff와 Kipper가 빌린 이것은?', opts: ['book (책)', 'ball (공)', 'hat (모자)', 'cup (컵)'], ans: 0, exp: 'book은 "책"이에요!' },
+        { speak: 'a big book', q: '2. 🔊 Kipper가 든 "a big book"은 어떤 책일까요?', opts: ['커다란 책', '작은 책', '빨간 책', '무서운 책'], ans: 0, exp: 'big = 큰! "커다란 책"이에요.' },
+        { speak: 'I am happy.', q: '3. 🔊 책을 골라 신난 Kipper의 말! 무슨 뜻일까요?', opts: ['나는 행복해요', '나는 화가 났어요', '나는 추워요', '나는 슬퍼요'], ans: 0, exp: 'happy = 행복한! "나는 행복해요"예요.' },
+        { speak: 'Be quiet, please.', q: '4. ⭐ 🔊 [한 단계 업] 도서관에서 들은 말 "Be quiet, please."는 무슨 뜻일까요?', opts: ['조용히 해 주세요', '빨리 뛰어 오세요', '크게 노래 부르세요', '앉아서 주무세요'], ans: 0, exp: 'quiet = 조용한! 도서관에서는 "Be quiet, please."를 지켜요.' },
+        { speak: 'I want this book.', q: '5. ⭐ 🔊 [한 단계 업] 빈칸에 들어갈 말은? "I ____ this book." (나는 이 책을 원해요)', opts: ['want', 'eat', 'sleep', 'jump'], ans: 0, exp: 'want = 원하다, 갖고 싶다! "I want this book."' },
+        { speak: 'Let us read!', q: '6. ⭐ 🔊 [한 단계 업] 집으로 가져온 책을 가족들과 함께 보며 할 수 있는 말은?', opts: ['Let us read!', 'Let us swim!', 'Let us run!', 'Let us hide!'], ans: 0, exp: 'read = 읽다! "Let us read!"는 "우리 같이 읽자!"예요.' }
+      ]
+    }
+  ];
+
+  // 초등 기초 영단어 세트
+  const VOCAB_SETS = [
+    {
+      topic: '과일과 동물 (Fruits & Animals)',
+      words: [
+        { en: 'apple', ko: '사과', pron: '애플', emoji: '🍎' },
+        { en: 'cat', ko: '고양이', pron: '캣', emoji: '🐱' },
+        { en: 'bear', ko: '곰', pron: '베어', emoji: '🐻' }
+      ],
+      questions: [
+        { speak: 'apple', q: '1. 🔊 "apple"은 무슨 뜻일까요?', opts: ['🍎 사과', '🍌 바나나', '🍇 포도', '🍓 딸기'], ans: 0, exp: 'apple은 빨간 "사과"예요!' },
+        { speak: 'cat', q: '2. 🔊 야옹야옹 우는 "cat"은 어떤 동물일까요?', opts: ['🐶 강아지', '🐱 고양이', '🐰 토끼', '🐷 돼지'], ans: 1, exp: 'cat은 귀여운 "고양이"예요!' },
+        { speak: 'bear', q: '3. 🔊 "곰"을 뜻하는 영어 단어는 무엇일까요?', opts: ['bear', 'bird', 'fish', 'duck'], ans: 0, exp: 'bear = 곰!' }
+      ]
+    },
+    {
+      topic: '색깔과 자연 (Colors & Nature)',
+      words: [
+        { en: 'red', ko: '빨간색', pron: '레드', emoji: '🔴' },
+        { en: 'blue', ko: '파란색', pron: '블루', emoji: '🔵' },
+        { en: 'sun', ko: '해(태양)', pron: '선', emoji: '☀️' }
+      ],
+      questions: [
+        { speak: 'red', q: '1. 🔊 "red"는 어떤 색깔일까요?', opts: ['🔴 빨간색', '🔵 파란색', '🟡 노란색', '🟢 초록색'], ans: 0, exp: 'red는 "빨간색"이에요!' },
+        { speak: 'blue', q: '2. 🔊 하늘과 바다 같은 "파란색"은 영어로?', opts: ['red', 'blue', 'pink', 'white'], ans: 1, exp: 'blue = 파란색!' },
+        { speak: 'sun', q: '3. 🔊 낮에 하늘에서 반짝이는 "sun"은?', opts: ['☀️ 해', '🌙 달', '⭐ 별', '☁️ 구름'], ans: 0, exp: 'sun은 따뜻한 "해"예요!' }
+      ]
+    },
+    {
+      topic: '먹거리와 물건 (Food & Things)',
+      words: [
+        { en: 'milk', ko: '우유', pron: '밀크', emoji: '🥛' },
+        { en: 'egg', ko: '달걀', pron: '에그', emoji: '🥚' },
+        { en: 'bag', ko: '가방', pron: '백', emoji: '🎒' }
+      ],
+      questions: [
+        { speak: 'milk', q: '1. 🔊 하얗고 고소한 "milk"는 무엇일까요?', opts: ['🥛 우유', '🍞 빵', '💧 물', '🧃 주스'], ans: 0, exp: 'milk는 "우유"예요!' },
+        { speak: 'egg', q: '2. 🔊 동글동글 "달걀"은 영어로 무엇일까요?', opts: ['egg', 'cake', 'rice', 'soup'], ans: 0, exp: 'egg = 달걀!' },
+        { speak: 'bag', q: '3. 🔊 학교 갈 때 메는 "bag"은 무엇일까요?', opts: ['🎒 가방', '👟 신발', '🧢 모자', '✏️ 연필'], ans: 0, exp: 'bag은 "가방"이에요!' }
+      ]
+    }
+  ];
+
+  // 예비초1 맞춤 쉬운 어제의 이슈
+  const NEWS_SETS = [
+    {
+      date: '2026년 12월 17일 이슈',
+      title: '🐼 온몸이 하얀 판다가 숲에서 씩씩하게 어른이 되었어요!',
+      body: '중국 숲속에서 검은 무늬가 하나도 없는 "하얀 판다"가 무인 카메라에 찍혔어요. 아기였을 때는 너무 하얘서 잘 자랄 수 있을까 걱정했지만, 7년 동안 맛있는 대나무를 먹으며 건강하게 어른 판다로 자랐답니다!',
+      vocab: '💡 하얀 판다: 태어날 때부터 털이 모두 하얀 아주 특별한 판다예요.',
+      questions: [
+        { q: '1. 이 판다는 다른 판다와 어디가 다를까요?', opts: ['검은 무늬 없이 온몸이 하얘요', '날개가 있어요', '물속에서 살아요', '고기를 먹어요'], ans: 0, exp: '눈 주변까지 모두 하얀 특별한 판다예요!' },
+        { q: '2. 하얀 판다가 숲에서 건강하게 먹은 음식은?', opts: ['대나무', '피자', '아이스크림', '사탕'], ans: 0, exp: '판다는 맛있는 대나무를 먹고 자랐어요!' }
+      ]
+    }
+  ];
+
+  // ---------- Storage (yd_ prefix) ----------
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+  function loadJSON(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+
+  const DEFAULT_ALARMS = { wake: '07:15', school: '07:55', piano: '17:00', sleep: '21:00' };
+  let alarmCfg = Object.assign({}, DEFAULT_ALARMS, loadJSON('yd_alarm_cfg_v1', {}));
+  let soundOn = loadJSON('yd_sound_on', true);
+  let weightLog = loadJSON('yd_weight_log', []);
+  let bookLog = loadJSON('yd_book_log', []);
+  let dayState = loadJSON('yd_day_' + todayKey(), {
+    done: {}, alarmsFired: {}, hanjaAns: {}, engAns: {}, vocabAns: {}, newsAns: {}, affirmIdx: 0, studyOffset: 0
+  });
+  let currentPage = 0;
+
+  function persistDay() { saveJSON('yd_day_' + todayKey(), dayState); }
+
+  // ---------- Sound & Toast ----------
+  function makeChimeUri() {
+    const sr = 8000, dur = 1.0, len = Math.floor(sr * dur);
+    const buf = new Uint8Array(44 + len);
+    const ws = (o, s) => { for (let i = 0; i < s.length; i++) buf[o+i] = s.charCodeAt(i); };
+    const dv = new DataView(buf.buffer);
+    ws(0,'RIFF'); dv.setUint32(4,36+len,true); ws(8,'WAVEfmt '); dv.setUint32(16,16,true);
+    dv.setUint16(20,1,true); dv.setUint16(22,1,true); dv.setUint32(24,sr,true);
+    dv.setUint32(28,sr,true); dv.setUint16(32,1,true); dv.setUint16(34,8,true);
+    ws(36,'data'); dv.setUint32(40,len,true);
+    for (let i=0;i<len;i++){
+      const t=i/sr, f=t<0.45?523.25:659.25, env=Math.exp(-3.2*(t%0.45));
+      buf[44+i] = Math.max(0, Math.min(255, 128 + Math.round(52*env*Math.sin(2*Math.PI*f*t))));
+    }
+    let b=''; for(let i=0;i<buf.length;i++) b+=String.fromCharCode(buf[i]);
+    return 'data:audio/wav;base64,' + btoa(b);
+  }
+  const chimeAudio = new Audio(makeChimeUri());
+  chimeAudio.loop = true;
+
+  function playPop(ok = true) {
+    if (!soundOn) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      const ctx = new AC(), o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(ok ? 587 : 260, ctx.currentTime);
+      if (ok) o.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.12);
+      g.gain.setValueAtTime(0.13, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.16);
+      setTimeout(() => ctx.close(), 220);
+    } catch {}
+  }
+
+  function speakEn(txt) {
+    if (!('speechSynthesis' in window)) { showToast('이 기기에서는 음성 듣기가 지원되지 않아요.'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'en-US'; u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  }
+
+  let toastT = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  // ---------- Voice Recording ----------
+  let mediaRecorder = null, recChunks = [], recUrl = null, isRecording = false;
+  const btnRec = document.getElementById('btnRec');
+  const btnPlayRec = document.getElementById('btnPlayRec');
+
+  btnRec.addEventListener('click', async () => {
+    if (isRecording && mediaRecorder) {
+      mediaRecorder.stop(); isRecording = false;
+      btnRec.classList.remove('recording'); btnRec.textContent = '🎤 읽고 녹음하기';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast('미니앱에서는 마이크가 제한돼요. 나중에 웹앱에서 쓸 수 있어요!');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(recChunks, { type: 'audio/webm' });
+        if (recUrl) URL.revokeObjectURL(recUrl);
+        recUrl = URL.createObjectURL(blob);
+        btnPlayRec.style.display = 'inline-flex';
+        showToast('녹음 완료! 내 목소리 듣기를 눌러 보세요!');
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      btnRec.classList.add('recording');
+      btnRec.textContent = '⏹️ 녹음 멈추기';
+    } catch {
+      showToast('미니앱에서는 마이크가 제한돼요. 나중에 웹앱에서 쓸 수 있어요!');
+    }
+  });
+  btnPlayRec.addEventListener('click', () => {
+    if (recUrl) new Audio(recUrl).play().catch(() => showToast('재생할 수 없어요.'));
+  });
+
+  // ---------- Page 1 : Morning 7 ----------
+  function renderMorning7() {
+    const items = [
+      { id: 'm_wake', icon: '🌅', bg: '#fff3d6', name: '아침기상', sub: alarmCfg.wake },
+      { id: 'm_weight', icon: '⚖️', bg: '#e8f4ff', name: '몸무게재기', sub: '숫자 기록' },
+      { id: 'm_wash', icon: '🫧', bg: '#e3f7ff', name: '세수', sub: '눌러서 완료' },
+      { id: 'm_lotion', icon: '🧴', bg: '#ffeaf2', name: '로션', sub: '눌러서 완료' },
+      { id: 'm_bottle', icon: '🥤', bg: '#e5faef', name: '물통', sub: '눌러서 완료' },
+      { id: 'm_phone', icon: '📱', bg: '#f0ebff', name: '휴대폰', sub: '눌러서 완료' },
+      { id: 'm_school', icon: '🎒', bg: '#ffefe6', name: '학교로출발', sub: alarmCfg.school }
+    ];
+    const grid = document.getElementById('morning7Grid');
+    grid.innerHTML = '';
+    const todayW = weightLog.find(w => w.date === todayKey());
+    items.forEach(it => {
+      const done = !!dayState.done[it.id];
+      const isAlarm = it.id === 'm_wake' || it.id === 'm_school';
+      const btn = document.createElement('div');
+      btn.className = 'routine-btn' + (isAlarm ? ' is-alarm' : '') + (done ? ' done' : '');
+      const subTxt = it.id === 'm_weight' && todayW ? `${todayW.kg}kg ✓` : (done ? '완료!' : it.sub);
+      btn.innerHTML = `
+        <span class="r-stamp">💮</span>
+        <div class="r-icon" style="background:${it.bg}">${it.icon}</div>
+        <div class="r-name font-title">${it.name}</div>
+        <div class="r-sub">${subTxt}</div>
+      `;
+      btn.addEventListener('click', () => {
+        if (it.id === 'm_weight') {
+          document.getElementById('weightInpField').value = todayW ? todayW.kg : '';
+          document.getElementById('weightInputModal').classList.add('open');
+          return;
+        }
+        dayState.done[it.id] = !dayState.done[it.id];
+        persistDay();
+        playPop(!!dayState.done[it.id]);
+        renderMorning7();
+      });
+      grid.appendChild(btn);
+    });
+    document.getElementById('latestWeightTxt').textContent = todayW ? `오늘 ${todayW.kg}kg` : `기록 ${weightLog.length}일`;
+  }
+
+  // ---------- Weight ----------
+  document.getElementById('btnCloseWeightInp').addEventListener('click', () => document.getElementById('weightInputModal').classList.remove('open'));
+  document.getElementById('btnSaveWeightInp').addEventListener('click', () => {
+    const val = parseFloat(document.getElementById('weightInpField').value);
+    if (!val || val < 10 || val > 90) { showToast('몸무게 숫자를 정확히 입력해 주세요!'); return; }
+    const idx = weightLog.findIndex(w => w.date === todayKey());
+    if (idx >= 0) weightLog[idx].kg = val;
+    else weightLog.push({ date: todayKey(), kg: val });
+    weightLog.sort((a, b) => a.date.localeCompare(b.date));
+    saveJSON('yd_weight_log', weightLog);
+    dayState.done['m_weight'] = true;
+    persistDay();
+    document.getElementById('weightInputModal').classList.remove('open');
+    playPop(true);
+    renderMorning7();
+    showToast(`오늘 몸무게 ${val}kg 저장했어요!`);
+  });
+  document.getElementById('btnOpenWeightModal').addEventListener('click', () => {
+    renderWeightChartAndTable();
+    document.getElementById('weightChartModal').classList.add('open');
+  });
+  document.getElementById('btnCloseWeightChart').addEventListener('click', () => document.getElementById('weightChartModal').classList.remove('open'));
+
+  function renderWeightChartAndTable() {
+    const svgWrap = document.getElementById('weightSvgWrap');
+    const tblWrap = document.getElementById('weightTableWrap');
+    if (weightLog.length === 0) {
+      svgWrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">아직 기록된 몸무게가 없어요. <b>몸무게재기</b>를 눌러 기록해 보세요!</div>';
+      tblWrap.innerHTML = ''; return;
+    }
+    const recent = weightLog.slice(-10);
+    const vals = recent.map(x => Number(x.kg));
+    const minV = Math.floor(Math.min(...vals) - 1), maxV = Math.ceil(Math.max(...vals) + 1);
+    const W = 440, H = 160, pad = 28;
+    const pts = recent.map((d, i) => ({
+      x: recent.length === 1 ? W/2 : pad + (i*(W-pad*2))/(recent.length-1),
+      y: H - pad - ((Number(d.kg)-minV)/Math.max(1,maxV-minV))*(H-pad*2),
+      ...d
+    }));
+    const pathD = pts.map((p,i)=>`${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    svgWrap.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;">
+        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#cbd5e1" stroke-width="1.5"/>
+        ${pts.length > 1 ? `<path d="${pathD}" fill="none" stroke="#16a37f" stroke-width="3" stroke-linecap="round"/>` : ''}
+        ${pts.map(p => `
+          <circle cx="${p.x}" cy="${p.y}" r="5" fill="#fff" stroke="#16a37f" stroke-width="3"/>
+          <text x="${p.x}" y="${p.y-10}" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">${p.kg}kg</text>
+          <text x="${p.x}" y="${H-8}" text-anchor="middle" font-size="10" fill="#64748b">${p.date.slice(5)}</text>
+        `).join('')}
+      </svg>`;
+    const rev = [...weightLog].reverse().slice(0, 14);
+    tblWrap.innerHTML = `<table class="weight-table"><thead><tr><th>날짜</th><th>몸무게</th></tr></thead><tbody>${rev.map(r=>`<tr><td>${r.date}</td><td><b>${r.kg} kg</b></td></tr>`).join('')}</tbody></table>`;
+  }
+
+  // ---------- Page 2 : Study Popup Modal ----------
+  function getIdx(len) {
+    return (Math.floor(Date.now() / 86400000) + (dayState.studyOffset || 0)) % len;
+  }
+
+  function openStudyModal(kind) {
+    const hSet = HANJA_SETS[getIdx(HANJA_SETS.length)];
+    const eSet = ENG_SETS[getIdx(ENG_SETS.length)];
+    const vSet = VOCAB_SETS[getIdx(VOCAB_SETS.length)];
+    const nSet = NEWS_SETS[getIdx(NEWS_SETS.length)];
+    const titleEl = document.getElementById('studyModalTitle');
+    const bodyEl = document.getElementById('studyModalBody');
+
+    if (kind === 'hanja') {
+      titleEl.textContent = `漢 아침 한자 (${hSet.level})`;
+      bodyEl.innerHTML = `
+        <div class="hanja-hero">
+          <div class="hanja-char">${hSet.char}</div>
+          <div style="text-align:left;flex:1;min-width:220px;">
+            <div class="font-title hanja-meta-title">${hSet.reading} <span class="hanja-meta-sub">(${hSet.strokes}획 · ${hSet.level})</span></div>
+            <div class="hanja-meta-line"><b>들어가는 말:</b> ${hSet.words.join(' · ')}</div>
+            <div class="hanja-meta-story">💡 ${hSet.story}</div>
+          </div>
+        </div>
+        <div class="quiz-list" id="modalQList"></div>`;
+      fillQuiz(bodyEl.querySelector('#modalQList'), hSet.questions, dayState.hanjaAns, 'hanjaAns', false, () => openStudyModal('hanja'));
+    } else if (kind === 'eng') {
+      titleEl.textContent = `🎬 아침 영어 (${eSet.topic})`;
+      bodyEl.innerHTML = `
+        <div style="background:#f3f0ff;border:2px solid #d2c0ff;border-radius:16px;padding:14px 16px;margin-bottom:14px;text-align:left;display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:17px;font-weight:700;color:#4c1d95;">📺 ${eSet.intro}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="${eSet.videoUrl}" target="_blank" style="text-decoration:none;background:#ef4444;color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">▶️ 이 ORT 동영상 보러가기</a>
+            <a href="${eSet.channelUrl}" target="_blank" style="text-decoration:none;background:#fff;color:#4c1d95;border:2px solid #c4b5fd;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:800;display:inline-flex;align-items:center;gap:6px;">📺 Booky Cartoons 채널 전체</a>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          ${eSet.words.map(w => `
+            <div class="eng-word-card">
+              <div><div class="eng-word-en">${w.en}</div><div class="eng-word-ko">${w.ko} (${w.pron})</div></div>
+              <button class="pill-btn" style="padding:8px 12px;font-size:16px;" data-say="${w.en}">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="quiz-list" id="modalQList"></div>`;
+      bodyEl.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.say)));
+      fillQuiz(bodyEl.querySelector('#modalQList'), eSet.questions, dayState.engAns, 'engAns', true, () => openStudyModal('eng'));
+    } else if (kind === 'vocab') {
+      titleEl.textContent = `🍎 아침 영어단어 (${vSet.topic})`;
+      bodyEl.innerHTML = `
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          ${vSet.words.map(w => `
+            <div class="eng-word-card" style="background:#f0fdf7;border-color:#86efac;">
+              <div>
+                <div class="eng-word-en" style="color:#047857;">${w.emoji} ${w.en}</div>
+                <div class="eng-word-ko">${w.ko} (${w.pron})</div>
+              </div>
+              <button class="pill-btn" style="padding:8px 12px;font-size:16px;" data-say="${w.en}">🔊</button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="quiz-list" id="modalQList"></div>`;
+      bodyEl.querySelectorAll('[data-say]').forEach(b => b.addEventListener('click', () => speakEn(b.dataset.say)));
+      fillQuiz(bodyEl.querySelector('#modalQList'), vSet.questions, dayState.vocabAns || (dayState.vocabAns = {}), 'vocabAns', true, () => openStudyModal('vocab'));
+    } else {
+      titleEl.textContent = `📰 신문기사읽기`;
+      bodyEl.innerHTML = `
+        <div class="news-paper">
+          <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:#475569;border-bottom:2px solid #334155;padding-bottom:6px;margin-bottom:10px;">
+            <span>예비초1 어린이신문</span><span>${nSet.date}</span>
+          </div>
+          <h3 class="font-title" style="margin:0 0 10px;font-size:24px;line-height:1.35;">${nSet.title}</h3>
+          <p style="font-size:18px;line-height:1.7;margin:0 0 12px;">${nSet.body}</p>
+          <div style="background:#eef6ff;border-radius:10px;padding:10px 14px;font-size:16px;color:#1e40af;font-weight:700;">${nSet.vocab}</div>
+        </div>
+        <div class="quiz-list" id="modalQList"></div>`;
+      fillQuiz(bodyEl.querySelector('#modalQList'), nSet.questions, dayState.newsAns, 'newsAns', false, () => openStudyModal('news'));
+    }
+    document.getElementById('studyModal').classList.add('open');
+  }
+
+  function fillQuiz(container, qs, ansMap, key, withSpeak, rerender) {
+    qs.forEach((q, qi) => {
+      const picked = ansMap[qi];
+      const div = document.createElement('div');
+      div.className = 'quiz-box';
+      div.innerHTML = `
+        ${withSpeak ? `<button class="tts-btn" data-spk="${q.speak}">🔊 영어 발음 듣기</button>` : ''}
+        <div class="quiz-q">${q.q}</div>
+        <div class="quiz-opts">
+          ${q.opts.map((o, oi) => {
+            let cls = 'opt-btn';
+            if (picked !== undefined) {
+              if (oi === q.ans) cls += ' correct';
+              else if (oi === picked) cls += ' wrong';
+            }
+            return `<button class="${cls}" data-oi="${oi}">${o}</button>`;
+          }).join('')}
+        </div>
+        ${picked !== undefined ? `<div class="quiz-fb" style="color:${picked === q.ans ? '#15803d' : '#b91c1c'}">${picked === q.ans ? '⭕ 정답! ' : '❌ 다시 확인! '}${q.exp}</div>` : ''}
+      `;
+      if (withSpeak) div.querySelector('[data-spk]').addEventListener('click', () => speakEn(q.speak));
+      div.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ansMap[qi] = Number(btn.dataset.oi);
+          dayState[key] = ansMap;
+          persistDay();
+          playPop(ansMap[qi] === q.ans);
+          rerender();
+          updateStudyBadges();
+        });
+      });
+      container.appendChild(div);
+    });
+  }
+
+  function updateStudyBadges() {
+    const hSet = HANJA_SETS[getIdx(HANJA_SETS.length)];
+    const eSet = ENG_SETS[getIdx(ENG_SETS.length)];
+    const vSet = VOCAB_SETS[getIdx(VOCAB_SETS.length)];
+    const nSet = NEWS_SETS[getIdx(NEWS_SETS.length)];
+    const hOk = hSet.questions.every((_, i) => dayState.hanjaAns[i] === hSet.questions[i].ans);
+    const eOk = eSet.questions.every((_, i) => dayState.engAns[i] === eSet.questions[i].ans);
+    const vAns = dayState.vocabAns || {};
+    const vOk = vSet.questions.every((_, i) => vAns[i] === vSet.questions[i].ans);
+    const nOk = nSet.questions.every((_, i) => dayState.newsAns[i] === nSet.questions[i].ans);
+    document.getElementById('badgeHanja').textContent = `${hSet.char} (${hSet.reading}) · ${hOk ? '완료 ✓' : '눌러서 풀기'}`;
+    document.getElementById('badgeEng').textContent = `${eSet.topic} · ${eOk ? '완료 ✓' : '눌러서 풀기'}`;
+    document.getElementById('badgeVocab').textContent = `${vSet.topic} · ${vOk ? '완료 ✓' : '눌러서 풀기'}`;
+    document.getElementById('badgeNews').textContent = `어린이신문 · ${nOk ? '완료 ✓' : '눌러서 읽기'}`;
+  }
+
+  document.querySelectorAll('[data-open-study]').forEach(btn => {
+    btn.addEventListener('click', () => openStudyModal(btn.dataset.openStudy));
+  });
+  document.getElementById('btnCloseStudyModal').addEventListener('click', () => {
+    document.getElementById('studyModal').classList.remove('open');
+  });
+
+  // ---------- Page 3 : Afternoon ----------
+  function renderAfternoon() {
+    document.getElementById('afternoonSub').textContent = `피아노 알람 ${alarmCfg.piano} · 취침 알람 ${alarmCfg.sleep}`;
+    const topItems = [
+      { id: 'a_kor', icon: '📖', bg: '#fff0eb', name: '국어공부', sub: '눌러서 완료' },
+      { id: 'a_math', icon: '🔢', bg: '#e6f4ff', name: '수학공부', sub: '눌러서 완료' },
+      { id: 'a_eng', icon: '🔤', bg: '#f2ebff', name: '영어공부', sub: '눌러서 완료' }
+    ];
+    const bottomItems = [
+      { id: 'a_piano', icon: '🎹', bg: '#fff7db', name: '피아노가기', sub: `${alarmCfg.piano} 알람` },
+      { id: 'a_ex', icon: '🏃', bg: '#e8fbf1', name: '운동하기', sub: '눌러서 완료' },
+      { id: 'a_sleep', icon: '🌙', bg: '#eef2ff', name: '취침시간', sub: `${alarmCfg.sleep} 알람` }
+    ];
+    fillGrid(document.getElementById('afternoonTopGrid'), topItems);
+    fillGrid(document.getElementById('afternoonBottomGrid'), bottomItems);
+  }
+
+  function fillGrid(el, items) {
+    el.innerHTML = '';
+    items.forEach(it => {
+      const done = !!dayState.done[it.id];
+      const btn = document.createElement('div');
+      btn.className = 'routine-btn' + (done ? ' done' : '');
+      btn.innerHTML = `
+        <span class="r-stamp">💮</span>
+        <div class="r-icon" style="background:${it.bg}">${it.icon}</div>
+        <div class="r-name font-title">${it.name}</div>
+        <div class="r-sub">${done ? '완료!' : it.sub}</div>
+      `;
+      btn.addEventListener('click', () => {
+        dayState.done[it.id] = !dayState.done[it.id];
+        persistDay();
+        playPop(!!dayState.done[it.id]);
+        renderAfternoon();
+      });
+      el.appendChild(btn);
+    });
+  }
+
+  // Reading Log
+  document.getElementById('btnSaveBook').addEventListener('click', () => {
+    const title = document.getElementById('bookTitleInp').value.trim();
+    const memo = document.getElementById('bookMemoInp').value.trim();
+    if (!title) { showToast('책 제목을 입력해 주세요!'); return; }
+    bookLog.unshift({ date: todayKey(), title, memo: memo || '재밌게 읽었어요!' });
+    saveJSON('yd_book_log', bookLog);
+    document.getElementById('bookTitleInp').value = '';
+    document.getElementById('bookMemoInp').value = '';
+    playPop(true);
+    showToast(`"${title}" 독서 기록을 저장했어요!`);
+  });
+
+  document.getElementById('btnOpenReadingModal').addEventListener('click', () => {
+    const wrap = document.getElementById('readingListWrap');
+    if (bookLog.length === 0) {
+      wrap.innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);">아직 기록한 책이 없어요. 오늘 읽은 책 제목을 적어 보세요!</div>';
+    } else {
+      wrap.innerHTML = bookLog.map(b => `
+        <div style="background:#fffdf6;border:1.5px solid #f7dc88;border-radius:14px;padding:10px 12px;">
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;">📅 ${b.date}</div>
+          <div class="font-title" style="font-size:17px;margin:2px 0;">📖 ${b.title}</div>
+          <div style="font-size:13.5px;color:#334155;">💬 ${b.memo}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('readingModal').classList.add('open');
+  });
+  document.getElementById('btnCloseReadingModal').addEventListener('click', () => {
+    document.getElementById('readingModal').classList.remove('open');
+  });
+
+  // ---------- Pager & Swipe ----------
+  const track = document.getElementById('pagerTrack');
+  const viewport = document.getElementById('pagerViewport');
+  function goPage(p) {
+    currentPage = Math.max(0, Math.min(2, p));
+    track.style.transform = `translateX(-${currentPage * 33.3333}%)`;
+    document.querySelectorAll('.page-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.page) === currentPage));
+    document.querySelectorAll('.dot').forEach(d => d.classList.toggle('active', Number(d.dataset.page) === currentPage));
+  }
+  document.querySelectorAll('.page-tab, .dot').forEach(el => el.addEventListener('click', () => goPage(Number(el.dataset.page))));
+  let sx = 0, sy = 0;
+  viewport.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  viewport.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0 && currentPage < 2) goPage(currentPage + 1);
+      else if (dx > 0 && currentPage > 0) goPage(currentPage - 1);
+    }
+  }, { passive: true });
+
+  // ---------- Clock & Alarms ----------
+  let activeAlarmId = null;
+  function triggerAlarm(id, emoji, title, desc) {
+    activeAlarmId = id;
+    document.getElementById('alarmModalEmoji').textContent = emoji;
+    document.getElementById('alarmModalTitle').textContent = title;
+    document.getElementById('alarmModalDesc').textContent = desc;
+    document.getElementById('alarmModal').classList.add('open');
+    if (soundOn) { chimeAudio.currentTime = 0; chimeAudio.play().catch(() => {}); }
+  }
+  document.getElementById('btnStopAlarm').addEventListener('click', () => {
+    chimeAudio.pause();
+    document.getElementById('alarmModal').classList.remove('open');
+    if (activeAlarmId) { dayState.alarmsFired[activeAlarmId] = true; persistDay(); }
+    activeAlarmId = null;
+    showToast('알람을 껐어요!');
+  });
+  document.getElementById('btnTestSleep').addEventListener('click', () => {
+    triggerAlarm('sleep', '🌙', '9시! 이제 잘 시간이에요!', `${alarmCfg.sleep} 취침 알람 테스트예요.`);
+  });
+
+  function tick() {
+    const now = new Date();
+    const days = ['일','월','화','수','목','금','토'];
+    document.getElementById('sameDate').textContent = `${now.getFullYear()}년 ${now.getMonth()+1}월 ${now.getDate()}일 (${days[now.getDay()]})`;
+    const h24 = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    const ap = h24 < 12 ? '오전' : '오후';
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    document.getElementById('sameClock').textContent = `${ap} ${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    const greetEl = document.getElementById('cuteGreet');
+    if (greetEl) {
+      if (h24 < 11) greetEl.textContent = '☀️ 좋은 아침이야, 윤똥!';
+      else if (h24 < 17) greetEl.textContent = '🐥 신나는 낮이야, 윤똥!';
+      else if (h24 < 20) greetEl.textContent = '🌇 포근한 저녁이야, 윤똥!';
+      else greetEl.textContent = '🌙 이제 잘 준비하자, 윤똥!';
+    }
+    const hDeg = (h24 % 12) * 30 + m * 0.5;
+    const mDeg = m * 6 + s * 0.1;
+    const sDeg = s * 6;
+    const hEl = document.getElementById('handHour');
+    const mEl = document.getElementById('handMin');
+    const sEl = document.getElementById('handSec');
+    if (hEl) hEl.setAttribute('transform', `rotate(${hDeg} 50 50)`);
+    if (mEl) mEl.setAttribute('transform', `rotate(${mDeg} 50 50)`);
+    if (sEl) sEl.setAttribute('transform', `rotate(${sDeg} 50 50)`);
+
+    const hhmm = `${String(h24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+    if (s <= 2 && !activeAlarmId) {
+      const list = [
+        { id: 'wake', t: alarmCfg.wake, e: '🌅', ti: '아침 기상 시간이에요!', d: `${alarmCfg.wake} 윤똥이 일어날 시간!` },
+        { id: 'school', t: alarmCfg.school, e: '🎒', ti: '학교로 출발할 시간이에요!', d: `${alarmCfg.school} 물통이랑 휴대폰 챙겼나요?` },
+        { id: 'piano', t: alarmCfg.piano, e: '🎹', ti: '피아노 갈 시간이에요!', d: `${alarmCfg.piano} 피아노 가기 알람!` },
+        { id: 'sleep', t: alarmCfg.sleep, e: '🌙', ti: '9시! 이제 잘 시간이에요!', d: `${alarmCfg.sleep} 푹 자고 내일 만나요!` }
+      ];
+      for (const a of list) {
+        if (a.t === hhmm && !dayState.alarmsFired[a.id]) { triggerAlarm(a.id, a.e, a.ti, a.d); break; }
+      }
+    }
+  }
+
+  // ---------- Controls ----------
+  document.getElementById('affirmBox').addEventListener('click', () => {
+    dayState.affirmIdx = ((dayState.affirmIdx || 0) + 1) % AFFIRMATIONS.length;
+    persistDay();
+    document.getElementById('affirmText').textContent = AFFIRMATIONS[dayState.affirmIdx];
+    playPop(true);
+  });
+  document.getElementById('btnSound').addEventListener('click', function(){
+    soundOn = !soundOn; saveJSON('yd_sound_on', soundOn);
+    this.textContent = soundOn ? '🔊 소리 ON' : '🔇 소리 OFF';
+    this.classList.toggle('on', soundOn);
+    if (!soundOn) chimeAudio.pause(); else playPop(true);
+  });
+  let wl = null;
+  document.getElementById('btnWakeLock').addEventListener('click', async function(){
+    if (!('wakeLock' in navigator)) { showToast('패드 설정에서 화면 자동 꺼짐을 꺼 주세요.'); return; }
+    try {
+      if (wl) { await wl.release(); wl = null; this.classList.remove('on'); this.textContent = '📱 화면켜짐'; }
+      else { wl = await navigator.wakeLock.request('screen'); this.classList.add('on'); this.textContent = '📱 켜짐유지 ON'; showToast('화면이 꺼지지 않게 유지할게요!'); }
+    } catch { showToast('화면 켜짐 유지 권한을 확인해 주세요.'); }
+  });
+  document.getElementById('btnSettings').addEventListener('click', () => {
+    document.getElementById('cfgWake').value = alarmCfg.wake;
+    document.getElementById('cfgSchool').value = alarmCfg.school;
+    document.getElementById('cfgPiano').value = alarmCfg.piano;
+    document.getElementById('cfgSleep').value = alarmCfg.sleep;
+    document.getElementById('settingsModal').classList.add('open');
+  });
+  document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.remove('open'));
+  document.getElementById('btnSaveSettings').addEventListener('click', () => {
+    alarmCfg = {
+      wake: document.getElementById('cfgWake').value || '07:15',
+      school: document.getElementById('cfgSchool').value || '07:55',
+      piano: document.getElementById('cfgPiano').value || '17:00',
+      sleep: document.getElementById('cfgSleep').value || '21:00'
+    };
+    saveJSON('yd_alarm_cfg_v1', alarmCfg);
+    document.getElementById('settingsModal').classList.remove('open');
+    renderMorning7(); renderAfternoon();
+    showToast('알람 시간을 저장했어요!');
+  });
+
+  // Init
+  document.getElementById('affirmText').textContent = AFFIRMATIONS[(dayState.affirmIdx || 0) % AFFIRMATIONS.length];
+  document.getElementById('btnSound').textContent = soundOn ? '🔊 소리 ON' : '🔇 소리 OFF';
+  document.getElementById('btnSound').classList.toggle('on', soundOn);
+  renderMorning7();
+  updateStudyBadges();
+  renderAfternoon();
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
